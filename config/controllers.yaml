@@ -1,0 +1,35 @@
+# oculus_hmd_bringup/config/controllers.yaml
+controller_manager:
+  ros__parameters:
+    update_rate: 200
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    left_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    right_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+left_arm_controller:
+  ros__parameters:
+    joints:
+      - l_sho_to_chest_roll
+      - l_sho_to_chest_pitch
+      - l_arm_to_shoulder_pitch
+      - l_arm_to_shoulder_yaw
+      - l_hand_to_arm
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+
+right_arm_controller:
+  ros__parameters:
+    joints:
+      - r_sho_to_chest_roll
+      - r_sho_to_chest_pitch
+      - r_arm_to_shoulder_pitch
+      - r_arm_to_shoulder_yaw
+      - r_hand_to_arm
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]

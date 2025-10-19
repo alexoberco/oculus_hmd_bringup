@@ -1,0 +1,15 @@
+moveit_servo:
+  ros__parameters:
+    move_group_name: left_arm
+    planning_frame: base_link
+    ee_frame: l_hand
+
+    command_in_type: geometry_msgs/PoseStamped
+    pose_command_in_topic: ~/pose_cmd
+
+    command_out_type: trajectory_msgs/JointTrajectory
+    command_out_topic: ~/cmd_traj
+
+    publish_period: 0.01
+    low_latency_mode: true
+    collision_check: true
